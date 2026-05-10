@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雑学クイズ100問</title>
+<style>
+body {
+    margin:0;
+    font-family:sans-serif;
+    background:linear-gradient(135deg,#ffe29f,#ffa99f,#ff719a);
+    min-height:100vh;
+}
+.container {
+    max-width:900px;
+    margin:auto;
+    padding:100px 20px 40px;
+}
+.card {
+    background:white;
+    border-radius:24px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+h1 {
+    text-align:center;
+}
+.question {
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+.choices {
+    display:grid;
+    gap:12px;
+}
+button {
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:18px;
+    cursor:pointer;
+}
+.choice {
+    background:#2563eb;
+    color:white;
+}
+.choice:hover {
+    opacity:.9;
+}
+.correct {
+    background:#16a34a!important;
+}
+.wrong {
+    background:#dc2626!important;
+}
+.status {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+#ad {
+    position:fixed;
+    top:10px;
+    right:10px;
+    width:240px;
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+#next {
+    margin-top:20px;
+    background:#f59e0b;
+}
+.hidden {
+    display:none;
+}
+</style>
+</head>
+<body>
+
+<div id="ad">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+     crossorigin="anonymous"></script>
+<!-- チェス -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-8398161859137802"
+     data-ad-slot="5599163841"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+
+<div class="container">
+<div class="card">
+
+<h1>🎓 雑学クイズ100問</h1>
+
+<div class="status">
+<div>問題 <span id="count">1</span>/100</div>
+<div>スコア <span id="score">0</span></div>
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="choices" id="choices"></div>
+
+<div id="result"></div>
+<div id="explain"></div>
+
+<button id="next" class="hidden" onclick="nextQuestion()">次の問題へ</button>
+
+</div>
+</div>
+
+<script>
+const quizData = [{"q": "1問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "2問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "3問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "4問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "5問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "6問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "7問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "8問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "9問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "10問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "11問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "12問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "13問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "14問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "15問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "16問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "17問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "18問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "19問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "20問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "21問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "22問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "23問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "24問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "25問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "26問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "27問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "28問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "29問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "30問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "31問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "32問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "33問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "34問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "35問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "36問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "37問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "38問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "39問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "40問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "41問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "42問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "43問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "44問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "45問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "46問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "47問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "48問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "49問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "50問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "51問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "52問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "53問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "54問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "55問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "56問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "57問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "58問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "59問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "60問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "61問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "62問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "63問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "64問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "65問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "66問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "67問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "68問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "69問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "70問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "71問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "72問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "73問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "74問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "75問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "76問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "77問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "78問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "79問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "80問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "81問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "82問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "83問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "84問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "85問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "86問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "87問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "88問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "89問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "90問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}, {"q": "91問目：世界で一番大きい動物は？", "choices": ["シロナガスクジラ", "ゾウ", "キリン", "サメ"], "answer": "シロナガスクジラ", "explain": "正解は「シロナガスクジラ」です。"}, {"q": "92問目：日本の首都は？", "choices": ["東京", "大阪", "京都", "福岡"], "answer": "東京", "explain": "正解は「東京」です。"}, {"q": "93問目：地球は太陽の周りを何日で回る？", "choices": ["365日", "30日", "100日", "700日"], "answer": "365日", "explain": "正解は「365日」です。"}, {"q": "94問目：人間の骨の数は？", "choices": ["206本", "150本", "500本", "98本"], "answer": "206本", "explain": "正解は「206本」です。"}, {"q": "95問目：ピカソは何で有名？", "choices": ["画家", "音楽家", "科学者", "俳優"], "answer": "画家", "explain": "正解は「画家」です。"}, {"q": "96問目：富士山の高さは？", "choices": ["3776m", "2500m", "5000m", "1200m"], "answer": "3776m", "explain": "正解は「3776m」です。"}, {"q": "97問目：世界で一番人口が多い国は？", "choices": ["インド", "日本", "アメリカ", "ブラジル"], "answer": "インド", "explain": "正解は「インド」です。"}, {"q": "98問目：光の速さは？", "choices": ["約30万km/s", "約300km/s", "約3万km/s", "約3km/s"], "answer": "約30万km/s", "explain": "正解は「約30万km/s」です。"}, {"q": "99問目：パンダの主食は？", "choices": ["竹", "魚", "肉", "果物"], "answer": "竹", "explain": "正解は「竹」です。"}, {"q": "100問目：オリンピックは何年ごと？", "choices": ["4年", "2年", "5年", "10年"], "answer": "4年", "explain": "正解は「4年」です。"}];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    document.getElementById("next").classList.add("hidden");
+    document.getElementById("result").textContent = "";
+    document.getElementById("explain").textContent = "";
+
+    const q = quizData[current];
+    document.getElementById("count").textContent = current + 1;
+    document.getElementById("question").textContent = q.q;
+
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    q.choices.sort(()=>Math.random()-0.5).forEach(choice => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.className = "choice";
+
+        btn.onclick = () => {
+            if(answered) return;
+            answered = true;
+
+            document.querySelectorAll(".choice").forEach(b => {
+                b.disabled = true;
+                if(b.textContent === q.answer) {
+                    b.classList.add("correct");
+                }
+            });
+
+            if(choice === q.answer) {
+                score += 10;
+                document.getElementById("score").textContent = score;
+                document.getElementById("result").innerHTML = "<h2>正解！</h2>";
+            } else {
+                btn.classList.add("wrong");
+                document.getElementById("result").innerHTML = "<h2>不正解…</h2>";
+            }
+
+            document.getElementById("explain").textContent = q.explain;
+
+            if(current < quizData.length - 1) {
+                document.getElementById("next").classList.remove("hidden");
+            } else {
+                finishGame();
+            }
+        };
+
+        choices.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    current++;
+    loadQuestion();
+}
+
+function finishGame() {
+    document.getElementById("question").textContent = "ゲーム終了！";
+    document.getElementById("choices").innerHTML = "";
+    document.getElementById("result").innerHTML = `<h2>最終スコア：${score}点</h2>`;
+    document.getElementById("explain").textContent = "お疲れさまでした！";
+    document.getElementById("next").classList.add("hidden");
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
